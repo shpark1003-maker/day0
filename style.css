@@ -1,11 +1,9 @@
 :root {
-    --primary-bg: #000b1a;
-    --accent-1: #00d4ff;
-    --accent-2: #0072ff;
-    --accent-3: #0033ff;
-    --text-color: #e6f7ff;
-    --glass-bg: rgba(255, 255, 255, 0.02);
-    --glass-border: rgba(0, 212, 255, 0.4);
+    --primary-bg: #f9f7f2;
+    --text-color: #1a1a1a;
+    --paper-white: #fdfcf9;
+    --ink-black: #1a1a1a;
+    --seal-red: #b22222;
 }
 
 * {
@@ -15,8 +13,10 @@
 }
 
 body {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Nanum Myeongjo', serif;
     background-color: var(--primary-bg);
+    background-image: 
+        radial-gradient(circle at center, var(--paper-white) 0%, #f4f1e8 100%);
     color: var(--text-color);
     height: 100vh;
     display: flex;
@@ -26,122 +26,286 @@ body {
     position: relative;
 }
 
-.container {
-    z-index: 10;
-    text-align: center;
-}
-
-.glass-card {
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
-    padding: 3rem 5rem;
-    border-radius: 2rem;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    animation: fadeIn 1.5s ease-out;
-    width: 90%;
-    max-width: 1000px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-h1 {
-    font-size: min(8rem, 10vw);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: textGlow 3s ease-in-out infinite alternate;
-    white-space: nowrap;
-}
-
-/* Background Animations */
-.background-blobs {
+/* Subtle texture overlay */
+body::before {
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    filter: blur(80px);
+    opacity: 0.05;
+    pointer-events: none;
+    background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
     z-index: 1;
 }
 
-.blob {
+.container {
+    z-index: 10;
+    text-align: center;
+    animation: fadeIn 2s ease-out;
+}
+
+.glass-card {
+    /* Renamed conceptually, but keeping class for HTML compatibility */
+    padding: 4rem 6rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-family: 'East Sea Dokdo', cursive;
+    font-size: min(12rem, 15vw);
+    font-weight: 400;
+    color: var(--ink-black);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.1));
+    transition: all 0.5s ease-in-out; /* Smooth transition for text change */
+}
+
+/* Red Seal (Stamp) Effect */
+.glass-card::after {
+    content: "힘";
     position: absolute;
-    border-radius: 50%;
-    opacity: 0.6;
-    animation: move 20s infinite alternate;
+    bottom: 2rem;
+    right: 2rem;
+    width: 40px;
+    height: 40px;
+    background: var(--seal-red);
+    color: white;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #8b0000;
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    opacity: 0.8;
 }
 
-.blob-1 {
-    width: 400px;
-    height: 400px;
-    background: var(--accent-1);
-    top: -10%;
-    left: -10%;
+.background-blobs {
+    display: none; /* Hide neon blobs */
 }
 
-.blob-2 {
-    width: 500px;
-    height: 500px;
-    background: var(--accent-2);
-    bottom: -15%;
-    right: -10%;
-    animation-delay: -5s;
+#next-btn {
+    margin-top: 4rem;
+    padding: 0.8rem 2.5rem;
+    background-color: var(--ink-black);
+    color: var(--paper-white);
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    /* Irregular border radius to look like a hand-carved stone */
+    border-radius: 12px 25px 8px 30px;
+    cursor: pointer;
+    box-shadow: 4px 4px 15px rgba(0,0,0,0.4);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.05em;
 }
 
-.blob-3 {
-    width: 300px;
-    height: 300px;
-    background: var(--accent-3);
-    top: 40%;
-    right: 20%;
-    animation-delay: -10s;
+#next-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+#next-btn:hover {
+    transform: translateY(-3px) rotate(-1.5deg);
+    box-shadow: 6px 8px 20px rgba(0,0,0,0.5);
+    background-color: #2a2a2a;
+}
+
+#next-btn:active {
+    transform: translateY(1px) scale(0.98);
 }
 
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: scale(0.95);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: scale(1);
     }
 }
 
-@keyframes textGlow {
-    from {
-        filter: drop-shadow(0 0 10px rgba(0, 180, 216, 0.4));
+/* Golf Animations */
+.golf-animation-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.golfer {
+    position: absolute;
+    bottom: -80px;
+    width: 750px; /* Slightly larger */
+    height: 750px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    mix-blend-mode: multiply;
+    filter: contrast(1.1) brightness(1.05);
+    opacity: 0;
+    z-index: 1;
+}
+
+.male-golfer {
+    left: -150px;
+    background-image: url('male_golfer.png');
+}
+
+.female-golfer {
+    right: -150px;
+    background-image: url('female_golfer.png');
+}
+
+.golf-ball {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    background-image: url('golf_ball.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    mix-blend-mode: multiply;
+    filter: contrast(1.5) brightness(1.1); /* Stronger filter to help blend */
+    opacity: 0;
+    z-index: 5;
+}
+
+/* Trigger Classes */
+.golfer.animate-swing {
+    animation: golferAppear 2.8s ease-out forwards;
+}
+
+.golf-ball.animate-ball {
+    animation: ballFlight 2.8s cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
+}
+
+/* Specific starting positions */
+.golf-ball.from-male {
+    left: 250px;
+    bottom: 150px;
+}
+
+.golf-ball.from-female {
+    right: 250px;
+    bottom: 150px;
+}
+
+@keyframes golferAppear {
+    0% { opacity: 0; transform: translateY(60px) rotate(5deg); }
+    15% { opacity: 0.9; transform: translateY(0) rotate(-2deg); } /* Initial pivot */
+    25% { transform: translateY(0) rotate(5deg); } /* Swing rotation */
+    85% { opacity: 0.9; transform: translateY(0) rotate(8deg); }
+    100% { opacity: 0; transform: translateY(-40px) rotate(10deg); }
+}
+
+@keyframes ballFlight {
+    0%, 18% { 
+        opacity: 0; 
+        transform: translate(0, 0) scale(0.1); 
     }
-    to {
-        filter: drop-shadow(0 0 35px rgba(0, 119, 182, 0.8));
+    22% { 
+        opacity: 1; 
+        transform: translate(0, -20px) scale(0.6); 
     }
 }
 
-@keyframes move {
-    0% {
-        transform: translate(0, 0) scale(1);
+/* Different trajectories for male (left -> right) and female (right -> left) */
+.golf-ball.animate-ball.from-male {
+    animation-name: ballFlightMale;
+}
+
+.golf-ball.animate-ball.from-female {
+    animation-name: ballFlightFemale;
+}
+
+@keyframes ballFlightMale {
+    0%, 18% { 
+        opacity: 0; 
+        transform: translate(0, 0) scale(0.1); 
+        filter: blur(5px);
     }
-    33% {
-        transform: translate(100px, 50px) scale(1.1);
+    22% { 
+        opacity: 1; 
+        transform: translate(10px, -20px) scale(0.6); 
+        filter: blur(2px);
     }
-    66% {
-        transform: translate(-50px, 150px) scale(0.9);
+    85% { 
+        opacity: 1; 
+        transform: translate(25vw, -45vh) scale(70); 
+        filter: blur(10px); /* Increasing motion blur as it approaches */
     }
-    100% {
-        transform: translate(0, 0) scale(1);
+    100% { 
+        opacity: 0; 
+        transform: translate(30vw, -55vh) scale(100); 
+        filter: blur(20px);
     }
+}
+
+@keyframes ballFlightFemale {
+    0%, 18% { 
+        opacity: 0; 
+        transform: translate(0, 0) scale(0.1); 
+        filter: blur(5px);
+    }
+    22% { 
+        opacity: 1; 
+        transform: translate(-10px, -20px) scale(0.6); 
+        filter: blur(2px);
+    }
+    85% { 
+        opacity: 1; 
+        transform: translate(-25vw, -45vh) scale(70); 
+        filter: blur(10px);
+    }
+    100% { 
+        opacity: 0; 
+        transform: translate(-30vw, -55vh) scale(100); 
+        filter: blur(20px);
+    }
+}
+
+/* Screen Shake Effect */
+.shake-impact {
+    animation: screenShake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes screenShake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
 }
 
 @media (max-width: 768px) {
     h1 {
-        font-size: 4rem;
+        font-size: 6rem;
     }
     .glass-card {
-        padding: 2rem 3rem;
+        padding: 2rem;
+    }
+    .golfer {
+        width: 350px;
+        height: 350px;
     }
 }
